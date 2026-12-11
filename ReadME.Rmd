@@ -1,0 +1,56 @@
+---
+title: "ReadME"
+author: "Angelica Lee"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# AlphaFold3
+
+## Setup
+
+You can access AlphaFold3 via web at <https://alphafoldserver.com>. You can log in using Google account.
+![](alphafoldserver.png)
+
+## Step-by-step example
+
+* First, you have to check if your protein has an ion.
+
+* Then obtain the amino acid sequence (in my case, I used mycobrowser to obtain the amino acid sequence of the protein since it was a mycobacterial enzyme).
+![](mycobrowser_pncA.png)
+
+* Then if your protein has an ion, select ion at the entity type menu and input which ion is present.
+![](selectentity.png)
+
+* Next, click add entity which will result in another row of entity.
+
+* You can select protein from the entity type and insert the amino acid sequence of the protein.
+
+* Then add entity to insert the compound you want to check to determine whether it interacts with the protein or not. The compound must have CCD code.
+![](pzapnca.png)
+
+* Once all these information has been inserted, select Continue and preview job.
+
+* After some time, result should come up at the bottom panel. You can click it and the result page with predicted 3D structure should appear.
+![](result.png)
+
+
+A pTM score above 0.5 usually indicates that the predicted structure is similar to the actual structure. A ipTM score measures the accuracy of relative positioning of the two units (in this case PZA and PncA). A score greater than 0.8 indicates high confidence ([Zhang and Skolnick (2004)](https://onlinelibrary.wiley.com/doi/10.1002/prot.20264), [Xu and Zhang (2010)](https://academic.oup.com/bioinformatics/article/26/7/889/213219?login=true)).
+
+### Tips
+
+For more accurate prediction, identifying and including ions, cofactors, and ligands is recommended. Additionally, since the web-based AlphaFold3 server only allow input of CCD codes of a compound, it is recommended to check that the compound you want to check has CCD code.
+
+
+
+
+
+
+
+
+
+
